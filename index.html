@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Platform One - Team Introduction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --green: #22c55e;
+            --red: #ef4444;
+            --blue: #3b82f6;
+            --yellow: #eab308;
+            --dark: #0a0a0a;
+            --dark-light: #111111;
+            --dark-card: #161616;
+            --gray: #666666;
+            --gray-light: #999999;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.7;
+            color: var(--white);
+            background: var(--dark);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 10% 5rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 60% 40% at 20% 20%, rgba(34, 197, 94, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 30% at 80% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 30% at 50% 80%, rgba(239, 68, 68, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-badge-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hero-badge-dot.green { background: var(--green); }
+        .hero-badge-dot.red { background: var(--red); }
+        .hero-badge-dot.blue { background: var(--blue); }
+        .hero-badge-dot.yellow { background: var(--yellow); }
+
+        .hero-badge span {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease 0.1s both;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--green), var(--blue), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .hero-stat p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 10%;
+            background: var(--dark);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--gray-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--dark-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--dark-card);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--green), var(--blue));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--dark);
+        }
+
+        /* Team Leader */
+        .team-leader {
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .leader-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .leader-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .leader-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-card .position {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Parts Grid */
+        .parts-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .parts-title h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .part-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .part-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .part-card.green::before { background: var(--green); }
+        .part-card.red::before { background: var(--red); }
+        .part-card.blue::before { background: var(--blue); }
+        .part-card.yellow::before { background: var(--yellow); }
+
+        .part-card.green { border: 1px solid rgba(34, 197, 94, 0.2); }
+        .part-card.red { border: 1px solid rgba(239, 68, 68, 0.2); }
+        .part-card.blue { border: 1px solid rgba(59, 130, 246, 0.2); }
+        .part-card.yellow { border: 1px solid rgba(234, 179, 8, 0.2); }
+
+        .part-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .part-card.green:hover { box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15); }
+        .part-card.red:hover { box-shadow: 0 20px 40px rgba(239, 68, 68, 0.15); }
+        .part-card.blue:hover { box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15); }
+        .part-card.yellow:hover { box-shadow: 0 20px 40px rgba(234, 179, 8, 0.15); }
+
+        .part-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        .part-card.green .part-avatar { background: linear-gradient(135deg, var(--green), #16a34a); }
+        .part-card.red .part-avatar { background: linear-gradient(135deg, var(--red), #dc2626); }
+        .part-card.blue .part-avatar { background: linear-gradient(135deg, var(--blue), #2563eb); }
+        .part-card.yellow .part-avatar { background: linear-gradient(135deg, var(--yellow), #ca8a04); }
+
+        .part-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .part-card .role {
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .part-card.green .role { color: var(--green); }
+        .part-card.red .role { color: var(--red); }
+        .part-card.blue .role { color: var(--blue); }
+        .part-card.yellow .role { color: var(--yellow); }
+
+        .part-card .specialty {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .part-card.green .specialty { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+        .part-card.red .specialty { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+        .part-card.blue .specialty { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+        .part-card.yellow .specialty { background: rgba(234, 179, 8, 0.15); color: var(--yellow); }
+
+        /* Workflow Section */
+        .workflow {
+            background: var(--dark-light);
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .workflow-step {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .workflow-step::after {
+            content: '→';
+            position: absolute;
+            right: -0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+
+        .workflow-step:last-child::after {
+            display: none;
+        }
+
+        .workflow-number {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 0 auto 1rem;
+        }
+
+        .workflow-step h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .workflow-step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+        }
+
+        .contact-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card > p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item span {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 10%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-team {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-member {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .footer-member strong {
+            color: var(--gray-light);
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .parts-grid,
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow-step::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 7rem 5% 4rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .services-grid,
+            .parts-grid,
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .footer-team {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">◆</div>
+            Digital Platform <span>One</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dots">
+                    <div class="hero-badge-dot green"></div>
+                    <div class="hero-badge-dot red"></div>
+                    <div class="hero-badge-dot blue"></div>
+                    <div class="hero-badge-dot yellow"></div>
+                </div>
+                <span>Digital Experience Team</span>
+            </div>
+            <h1>Digital Platform <span>One</span></h1>
+            <p>Global UX/UI Operation부터 Performance Marketing, AEM Operation까지.
+               디지털 플랫폼의 모든 것을 책임지는 전문가 팀입니다.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3>4</h3>
+                    <p>Core Parts</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>Global</h3>
+                    <p>Operation</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>E2E</h3>
+                    <p>Service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-tag">Business Area</span>
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-subtitle">디지털 플랫폼 운영의 전 영역을 커버합니다</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Global UX/UI Operation</h3>
+                <p>글로벌 시장을 대상으로 한 UX/UI 디자인 및 운영 서비스를 제공합니다.
+                   사용자 경험 최적화와 일관된 디자인 시스템 관리를 통해 브랜드 가치를 높입니다.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Performance Marketing</h3>
+                <p>A/B Testing과 Personalization을 통한 데이터 기반 마케팅 전략을 실행합니다.
+                   실험 설계부터 결과 분석까지 전 과정을 지원합니다.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Adobe Experience Manager Operation</h3>
+                <p>AEM 플랫폼 기반의 콘텐츠 관리 및 컴포넌트 운영을 담당합니다.
+                   효율적인 콘텐츠 배포와 시스템 안정성을 보장합니다.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Project Management</h3>
+                <p>디지털 프로젝트의 기획부터 실행, 모니터링까지 체계적으로 관리합니다.
+                   효율적인 리소스 관리와 일정 준수로 프로젝트 성공을 이끕니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="section-header">
+            <span class="section-tag">Our Team</span>
+            <h2 class="section-title">Meet the Team</h2>
+            <p class="section-subtitle">Digital Platform One을 이끄는 전문가들을 소개합니다</p>
+        </div>
+        
+        <!-- Team Leader -->
+        <div class="team-leader">
+            <div class="leader-card">
+                <div class="leader-avatar">👨‍💼</div>
+                <h3>임근철</h3>
+                <p class="position">Team Leader / 팀장</p>
+            </div>
+        </div>
+
+        <!-- Parts -->
+        <div class="parts-title">
+            <h3>Parts</h3>
+        </div>
+        
+        <div class="parts-grid">
+            <div class="part-card green">
+                <div class="part-avatar">👩‍🎨</div>
+                <h4>박선영</h4>
+                <p class="role">Pro</p>
+                <span class="specialty">UX/UI</span>
+            </div>
+            <div class="part-card red">
+                <div class="part-avatar">👨‍💻</div>
+                <h4>김태성</h4>
+                <p class="role">Pro</p>
+                <span class="specialty">Analytics UX</span>
+            </div>
+            <div class="part-card blue">
+                <div class="part-avatar">👩‍💻</div>
+                <h4>정다정</h4>
+                <p class="role">Pro</p>
+                <span class="specialty">AEM Component</span>
+            </div>
+            <div class="part-card yellow">
+                <div class="part-avatar">👨‍🔧</div>
+                <h4>정승택</h4>
+                <p class="role">Pro</p>
+                <span class="specialty">APS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="workflow">
+        <div class="section-header">
+            <span class="section-tag">Workflow</span>
+            <h2 class="section-title">How We Work</h2>
+            <p class="section-subtitle">체계적인 협업으로 최상의 결과를 만들어냅니다</p>
+        </div>
+        
+        <div class="workflow-grid">
+            <div class="workflow-step">
+                <div class="workflow-number">01</div>
+                <h3>요구사항 분석</h3>
+                <p>프로젝트 목표와 요구사항을 명확히 정의합니다</p>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">02</div>
+                <h3>기획 & 설계</h3>
+                <p>최적의 솔루션을 설계하고 계획을 수립합니다</p>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">03</div>
+                <h3>실행 & 개발</h3>
+                <p>각 파트별 전문가가 협업하여 실행합니다</p>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">04</div>
+                <h3>운영 & 최적화</h3>
+                <p>지속적인 모니터링과 개선을 진행합니다</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-card">
+            <h3>Contact Us</h3>
+            <p>프로젝트 협업이나 문의사항이 있으시면 연락해주세요</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <span>dp1@company.com</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <span>Teams: Digital Platform One</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            Digital Platform <span>One</span>
+        </div>
+        <div class="footer-team">
+            <span class="footer-member"><strong>Team Leader</strong> 임근철</span>
+            <span class="footer-member" style="color: var(--green);"><strong>UX/UI</strong> 박선영</span>
+            <span class="footer-member" style="color: var(--red);"><strong>Analytics UX</strong> 김태성</span>
+            <span class="footer-member" style="color: var(--blue);"><strong>AEM</strong> 정다정</span>
+            <span class="footer-member" style="color: var(--yellow);"><strong>APS</strong> 정승택</span>
+        </div>
+        <p>&copy; 2024 Digital Platform One. All rights reserved.</p>
+    </footer>
+</body>
+</html>
